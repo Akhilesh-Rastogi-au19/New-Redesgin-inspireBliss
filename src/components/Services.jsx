@@ -1,119 +1,172 @@
-import events from "../data/events";
-import { FaArrowRight } from "react-icons/fa";
 
-const descriptions = {
-    "Corporate Events":
-        "Professional corporate meetings, brand experiences and business events.",
+import {
+  FiGlobe,
+  FiBriefcase,
+  FiTrendingUp,
+  FiActivity,
+  FiGrid,
+  FiAward,
+  FiArrowUpRight,
+} from "react-icons/fi";
 
-    "Sports Events":
-        "Exciting sports tournaments, leagues and sporting experiences.",
+import "./Services.css";
 
-    "Live Events":
-        "Memorable live entertainment, shows and unforgettable experiences.",
-
-    "Conferences":
-        "Professional conferences, seminars and business gatherings.",
-};
+const services = [
+  {
+    id: "01",
+    icon: FiGlobe,
+    title: "Government Events & Summits",
+    description:
+      "Strategically planned government initiatives, investment summits, leadership forums and official gatherings.",
+  },
+  {
+    id: "02",
+    icon: FiBriefcase,
+    title: "Corporate Conferences",
+    description:
+      "Professional conferences, business meetings, corporate conclaves and networking experiences.",
+  },
+  {
+    id: "03",
+    icon: FiTrendingUp,
+    title: "Product & Brand Launches",
+    description:
+      "Impactful product launches and immersive brand experiences that create lasting impressions.",
+  },
+  {
+    id: "04",
+    icon: FiActivity,
+    title: "Sports & Live Events",
+    description:
+      "High-energy sporting events, professional leagues, marathons and live entertainment experiences.",
+  },
+  {
+    id: "05",
+    icon: FiGrid,
+    title: "Exhibitions & Brand Activations",
+    description:
+      "Creative exhibition stalls, interactive brand activations and engaging promotional experiences.",
+  },
+  {
+    id: "06",
+    icon: FiAward,
+    title: "Special & Corporate Celebrations",
+    description:
+      "Memorable dealer meets, corporate anniversaries, award ceremonies and special celebrations.",
+  },
+];
 
 function Services() {
+  return (
+    <section id="services" className="ib-services-section">
 
-    const categories = [
-        ...new Set(events.map((event) => event.category)),
-    ];
+      <div className="ib-services-container">
 
-    const services = categories.map((category) => {
+        {/* Section Heading */}
 
-        const categoryEvents = events.filter(
-            (event) => event.category === category
-        );
+        <div
+          className="ib-services-heading"
+          data-aos="fade-up"
+        >
+          <span className="ib-services-tag">
+            WHAT WE DO
+          </span>
 
-        const coverEvent = categoryEvents.find(
-            (event) => event.images.length > 0
-        );
+          <h2>
+            Exceptional Events.
+            <span> Expertly Delivered.</span>
+          </h2>
 
-        return {
-            title: category,
-            description:
-                descriptions[category] ||
-                "Professional event management services.",
-            image: coverEvent?.images[0],
-            totalEvents: categoryEvents.length,
-        };
-    });
+          <p>
+            End-to-end event solutions tailored to your
+            vision, designed with creativity and delivered
+            with precision.
+          </p>
+        </div>
 
-    return (
-        <section id="services" className="services-section">
+        {/* Services Cards */}
 
-            <div className="services-container">
+        <div className="ib-services-grid">
 
-                <div className="services-heading">
+          {services.map((service, index) => {
+            const Icon = service.icon;
 
-                    <p className="section-label">
-                        WHAT WE DO
-                    </p>
+            return (
+              <article
+                key={service.id}
+                className="ib-service-card"
+                data-aos="fade-up"
+                data-aos-delay={index * 80}
+              >
 
-                    <h2>Our Event Services</h2>
+                {/* Card Number */}
 
-                    <p>
-                        Exceptional experiences. Seamless execution.
-                    </p>
+                <span className="ib-service-number">
+                  {service.id}
+                </span>
 
+                {/* Service Icon */}
+
+                <div className="ib-service-icon">
+                  <Icon />
                 </div>
 
-                <div className="services-grid">
+                {/* Service Content */}
 
-                    {services.map((service, index) => (
+                <h3>{service.title}</h3>
 
-                        <article
-                            className="service-card"
-                            key={service.title}
-                            data-aos="fade-up"
-                            data-aos-delay={index * 100}
-                        >
+                <p>{service.description}</p>
 
-                            <div className="service-image">
+                {/* Service Link */}
 
-                                {service.image ? (
-                                    <img
-                                        src={service.image}
-                                        alt={service.title}
-                                        loading="lazy"
-                                    />
-                                ) : (
-                                    <p>No image available</p>
-                                )}
+                <a
+                  href="#contact"
+                  className="ib-service-link"
+                >
+                  Discuss Your Event
+                  <FiArrowUpRight />
+                </a>
 
-                            </div>
+              </article>
+            );
+          })}
 
-                            <div className="service-content">
+        </div>
 
-                                <h3>{service.title}</h3>
+        {/* Bottom CTA */}
 
-                                <p>{service.description}</p>
+        <div
+          className="ib-services-cta"
+          data-aos="fade-up"
+        >
 
-                                <p>
-                                    {service.totalEvents} Events
-                                </p>
+          <div className="ib-services-cta-content">
 
-                                <a
-                                    href="#gallery"
-                                    className="service-link"
-                                >
-                                    Explore Events <FaArrowRight />
-                                </a>
+            <span>LET'S CREATE SOMETHING EXTRAORDINARY</span>
 
-                            </div>
+            <h3>Have an event in mind?</h3>
 
-                        </article>
+            <p>
+              Let's turn your vision into an unforgettable
+              experience.
+            </p>
 
-                    ))}
+          </div>
 
-                </div>
+          <a
+            href="#contact"
+            className="ib-services-cta-button"
+          >
+            Plan Your Event
+            <FiArrowUpRight />
+          </a>
 
-            </div>
+        </div>
 
-        </section>
-    );
+      </div>
+
+    </section>
+  );
 }
 
 export default Services;

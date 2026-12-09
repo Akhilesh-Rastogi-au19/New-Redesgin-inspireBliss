@@ -1,54 +1,79 @@
+
 import { useState } from "react";
-import { FaBars, FaTimes } from "react-icons/fa";
+import logo from "../assets/banners/logo.png"
+
+import {
+  FiHome,
+  FiBriefcase,
+  FiImage,
+  FiHelpCircle,
+  FiPhoneCall,
+  FiPlus,
+  FiMenu,
+  FiX,
+} from "react-icons/fi";
+
+const navLinks = [
+  { name: "Home", href: "#home", icon: FiHome },
+  { name: "Services", href: "#services", icon: FiBriefcase },
+  { name: "Portfolio", href: "#gallery", icon: FiImage },
+  { name: "Why Us", href: "#about", icon: FiHelpCircle },
+  { name: "Contact", href: "#contact", icon: FiPhoneCall },
+];
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="navbar">
-      <div className="navbar-container">
+    <header className="ib-navbar">
+      <div className="ib-navbar-container">
 
-        <a href="#home" className="logo">
-          INSPIREBLISS 
-          <span>MANAGEMENT COMPANY</span>
+        {/* Logo */}
+        <a href="#home" className="ib-logo">
+          <img
+            src={logo}
+            alt="InspireBliss Events Private Limited"
+            className="ib-logo-image"
+          />
         </a>
 
-        <nav className={`nav-links ${menuOpen ? "active" : ""}`}>
+        {/* Navigation */}
+        <nav
+          id="ib-navigation"
+          className={`ib-nav-links ${menuOpen ? "active" : ""}`}
+        >
+          {navLinks.map(({ name, href, icon: Icon }) => (
+            <a
+              key={name}
+              href={href}
+              className="ib-nav-item"
+              onClick={() => setMenuOpen(false)}
+            >
+              <Icon />
+              <span>{name}</span>
+            </a>
+          ))}
 
-          <a href="#home" onClick={() => setMenuOpen(false)}>
-            Home
+          {/* Plan Event Button */}
+          <a
+            href="#contact"
+            className="ib-nav-cta"
+            onClick={() => setMenuOpen(false)}
+          >
+            <FiPlus />
+            <span>Plan Event</span>
           </a>
-
-          <a href="#about" onClick={() => setMenuOpen(false)}>
-            About
-          </a>
-
-          <a href="#services" onClick={() => setMenuOpen(false)}>
-            Services
-          </a>
-
-          <a href="#gallery" onClick={() => setMenuOpen(false)}>
-            Gallery
-          </a>
-
-          <a href="#contact" onClick={() => setMenuOpen(false)}>
-            Contact
-          </a>
-
-          <a href="#contact" className="contact-btn"
-             onClick={() => setMenuOpen(false)}>
-            Get In Touch
-          </a>
-
         </nav>
 
+        {/* Mobile Menu */}
         <button
-          className="menu-toggle"
+          className="ib-menu-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle navigation"
           aria-expanded={menuOpen}
+          aria-controls="ib-navigation"
         >
-          {menuOpen ? <FaTimes /> : <FaBars />}
+          {menuOpen ? <FiX /> : <FiMenu />}
         </button>
 
       </div>

@@ -1,9 +1,8 @@
-import { useEffect } from "react";
 
+import { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
-
-import TopBar from "./components/TopBar";
+import Process from "./components/Process";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -13,9 +12,9 @@ import Contact from "./pages/Contact";
 import Footer from "./components/Footer";
 
 import "./index.css";
+import "./App.css";
 
 function App() {
-
   useEffect(() => {
     AOS.init({
       duration: 800,
@@ -31,13 +30,17 @@ function App() {
 
   return (
     <>
-      <TopBar />
       <Navbar />
-      <Hero />
-      <About />
-      <Services />
-      <Gallery />
-      <Contact />
+
+      <main>
+        <Hero />
+        <About />
+        <Services />
+        <Gallery />
+        <Process />
+        <Contact />
+      </main>
+
       <Footer />
     </>
   );

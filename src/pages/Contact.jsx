@@ -1,127 +1,256 @@
+
 import {
-  FaPhoneAlt,
-  FaWhatsapp,
-  FaEnvelope,
-  FaInstagram,
-  FaMapMarkerAlt,
-  FaFacebookF,
-} from "react-icons/fa";
+  FiPhone,
+  FiMail,
+  FiMapPin,
+  FiClock,
+  FiInstagram,
+  FiFacebook,
+  FiArrowUpRight,
+} from "react-icons/fi";
+
+import { FaWhatsapp } from "react-icons/fa";
 
 import contact from "../data/contact";
+import "./Contact.css";
 
 function Contact() {
+
+  const whatsappNumber =
+    contact.whatsapp.replace(/\D/g, "");
+
+  const whatsappMessage = encodeURIComponent(
+    "Hello InspireBliss Events! I would like to discuss an upcoming event."
+  );
+
+  const whatsappLink = whatsappNumber
+    ? `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`
+    : "";
+
   const contactItems = [
     {
-      icon: <FaPhoneAlt />,
+      id: 1,
+      icon: FiPhone,
       title: "Call Us",
-      text: contact.phone,
-      link: /\d{10}/.test(contact.phone.replace(/\D/g, ""))
-        ? `tel:${contact.phone.replace(/\s/g, "")}`
-        : null,
+      value: contact.phone || "Contact number coming soon",
+      link: contact.phone
+        ? `tel:${contact.phone}`
+        : "",
     },
     {
-      icon: <FaWhatsapp />,
-      title: "WhatsApp",
-      text: "Chat with our team",
-      link: contact.whatsapp
-        ? `https://wa.me/${contact.whatsapp}`
-        : null,
-    },
-    {
-      icon: <FaEnvelope />,
+      id: 2,
+      icon: FiMail,
       title: "Email Us",
-      text: contact.email || "Business email coming soon",
+      value: contact.email || "Official email coming soon",
       link: contact.email
         ? `mailto:${contact.email}`
-        : null,
+        : "",
     },
     {
-      icon: <FaInstagram />,
-      title: "Instagram",
-      text: "Follow our journey",
-      link: contact.instagram,
-    },
-    {
-      icon: <FaFacebookF />,
-      title: "Facebook",
-      text: "Connect with us",
-      link: contact.facebook,
-    },
-    {
-      icon: <FaMapMarkerAlt />,
+      id: 3,
+      icon: FiMapPin,
       title: "Visit Our Office",
-      text: contact.address,
-      link: null,
+      value: contact.address || "Office address coming soon",
+      link: contact.googleMaps,
+      external: true,
+    },
+    {
+      id: 4,
+      icon: FiClock,
+      title: "Business Hours",
+      value: contact.businessHours || "To be updated",
+      link: "",
     },
   ];
 
   return (
-    <section id="contact" className="contact-section">
+    <section id="contact" className="ib-contact-section">
 
-      <div className="contact-container">
+      <div className="ib-contact-container">
 
-        <div className="contact-heading">
+        {/* LEFT SIDE CONTENT */}
 
-          <p className="section-label">
+        <div
+          className="ib-contact-content"
+          data-aos="fade-up"
+        >
+
+          <span className="ib-contact-tag">
             LET'S CONNECT
-          </p>
+          </span>
 
           <h2>
-            Let's Create Something
-            <span> Extraordinary.</span>
+            Great Events Begin With a
+            <span> Conversation.</span>
           </h2>
 
           <p>
-            Have an event in mind? Connect with our team
-            and let's bring your vision to life.
+            Have something extraordinary in mind?
+            Whether it's a corporate conference,
+            product launch, exhibition or a live event,
+            we would love to hear from you.
           </p>
 
-        </div>
+          <p>
+            Let's bring your vision to life and create
+            an unforgettable experience together.
+          </p>
 
-        <div className="contact-grid">
+          {/* WHATSAPP BUTTON */}
 
-          {contactItems.map((item) => (
-
-            <article
-              className="contact-card"
-              key={item.title}
+          {whatsappLink ? (
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ib-contact-whatsapp"
             >
+              <FaWhatsapp />
+              Connect on WhatsApp
+              <FiArrowUpRight />
+            </a>
+          ) : (
+            <button
+              type="button"
+              className="ib-contact-whatsapp"
+              disabled
+            >
+              <FaWhatsapp />
+              Connect on WhatsApp
+              <FiArrowUpRight />
+            </button>
+          )}
 
-              <div className="contact-icon">
-                {item.icon}
-              </div>
+          {/* SOCIAL MEDIA */}
 
-              <h3>{item.title}</h3>
+          <div className="ib-contact-socials">
 
-              <p>{item.text}</p>
+            <span>FOLLOW OUR JOURNEY</span>
 
-              {item.link && (
+            <div className="ib-contact-social-links">
+
+              {contact.instagram && (
                 <a
-                  href={item.link}
+                  href={contact.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Instagram"
                 >
-                  Connect Now →
+                  <FiInstagram />
                 </a>
               )}
 
-            </article>
+              {contact.facebook && (
+                <a
+                  href={contact.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                >
+                  <FiFacebook />
+                </a>
+              )}
 
-          ))}
+              {contact.email && (
+                <a
+                  href={`mailto:${contact.email}`}
+                  aria-label="Email"
+                >
+                  <FiMail />
+                </a>
+              )}
+
+            </div>
+
+          </div>
 
         </div>
 
-        {contact.whatsapp && (
-          <a
-            className="contact-cta"
-            href={`https://wa.me/${contact.whatsapp}?text=Hello%2C%20I%20want%20to%20plan%20an%20event.`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FaWhatsapp />
-            Plan Your Next Event
-          </a>
-        )}
+        {/* RIGHT SIDE CONTACT DETAILS */}
+
+        <div
+          className="ib-contact-panel"
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
+
+          <div className="ib-contact-panel-heading">
+
+            <span>WE ARE HERE FOR YOU</span>
+
+            <h3>Get in Touch</h3>
+
+            <p>
+              Reach out to us and let's start planning
+              something memorable.
+            </p>
+
+          </div>
+
+          <div className="ib-contact-items">
+
+            {contactItems.map((item) => {
+
+              const Icon = item.icon;
+
+              return (
+                <div
+                  key={item.id}
+                  className="ib-contact-item"
+                >
+
+                  <div className="ib-contact-icon">
+                    <Icon />
+                  </div>
+
+                  <div className="ib-contact-item-content">
+
+                    <h4>{item.title}</h4>
+
+                    {item.link ? (
+                      <a
+                        href={item.link}
+                        target={
+                          item.external
+                            ? "_blank"
+                            : undefined
+                        }
+                        rel={
+                          item.external
+                            ? "noopener noreferrer"
+                            : undefined
+                        }
+                      >
+                        {item.value}
+                      </a>
+                    ) : (
+                      <p>{item.value}</p>
+                    )}
+
+                  </div>
+
+                  {item.link && (
+                    <FiArrowUpRight
+                      className="ib-contact-item-arrow"
+                      aria-hidden="true"
+                    />
+                  )}
+
+                </div>
+              );
+            })}
+
+          </div>
+
+          <div className="ib-contact-panel-footer">
+
+            <span className="ib-contact-status-dot" />
+
+            Ready to discuss your next event.
+
+          </div>
+
+        </div>
 
       </div>
 

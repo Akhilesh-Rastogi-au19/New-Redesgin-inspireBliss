@@ -1,0 +1,398 @@
+
+/* ===================================
+   EVENT PLANNING PROCESS
+=================================== */
+
+.ib-process-section {
+  position: relative;
+  padding: 75px 6%;
+  background: #0b0e15;
+  color: #f8f5ec;
+  font-family: "Outfit", sans-serif;
+  overflow: hidden;
+  scroll-margin-top: 100px;
+}
+
+.ib-process-section * {
+  box-sizing: border-box;
+}
+
+.ib-process-container {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* BACKGROUND GLOW */
+
+.ib-process-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 100%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(212, 175, 55, 0.045),
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+/* SECTION HEADING */
+
+.ib-process-heading {
+  max-width: 750px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.ib-process-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #d4af37;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.ib-process-tag::before,
+.ib-process-tag::after {
+  content: "";
+  width: 25px;
+  height: 1px;
+  background: #d4af37;
+}
+
+.ib-process-heading h2 {
+  margin: 18px 0 12px;
+  font-size: clamp(28px, 2.8vw, 42px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -1px;
+  color: #f8f5ec;
+}
+
+.ib-process-heading h2 span {
+  color: #d4af37;
+}
+
+.ib-process-heading p {
+  margin: 0;
+  color: #a5a8b2;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ===================================
+   CONNECTED TIMELINE
+=================================== */
+
+.ib-process-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* GOLDEN CONNECTING LINE */
+
+.ib-process-timeline::before {
+  content: "";
+  position: absolute;
+  top: 45px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 1px;
+
+  background: repeating-linear-gradient(
+    to right,
+    #d4af37 0px,
+    #d4af37 7px,
+    transparent 7px,
+    transparent 14px
+  );
+
+  opacity: 0.55;
+}
+
+/* INDIVIDUAL STEP */
+
+.ib-process-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 12px;
+}
+
+/* ===================================
+   CIRCULAR ICON
+=================================== */
+
+.ib-process-circle {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 90px;
+  height: 90px;
+  margin-bottom: 25px;
+
+  background: linear-gradient(
+    145deg,
+    #1c1d21,
+    #10131a
+  );
+
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  border-radius: 50%;
+
+  color: #d4af37;
+  font-size: 32px;
+
+  transition:
+    background 0.4s ease,
+    color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* OUTER GOLDEN RING */
+
+.ib-process-circle::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 50%;
+
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.ib-process-step:hover .ib-process-circle {
+  background: #d4af37;
+  color: #080b12;
+  box-shadow: 0 0 35px rgba(212, 175, 55, 0.25);
+}
+
+.ib-process-step:hover .ib-process-circle::before {
+  transform: scale(1.1);
+  border-color: #d4af37;
+}
+
+/* STEP NUMBER */
+
+.ib-process-number {
+  color: #d4af37;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* STEP CONTENT */
+
+.ib-process-step h3 {
+  margin: 12px 0;
+  color: #f8f5ec;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.ib-process-step p {
+  max-width: 250px;
+  margin: 0;
+  color: #a5a8b2;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ===================================
+   CTA BUTTON
+=================================== */
+
+.ib-process-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.ib-process-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 25px;
+
+  background: linear-gradient(
+    135deg,
+    #b88a38,
+    #f5dda5,
+    #d4af37
+  );
+
+  border-radius: 8px;
+  color: #080b12;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.ib-process-button svg {
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.ib-process-button:hover {
+  color: #080b12;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+}
+
+.ib-process-button:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* ===================================
+   LAPTOP RESPONSIVE
+=================================== */
+
+@media (max-width: 1200px) {
+  .ib-process-timeline {
+    gap: 18px;
+  }
+
+  .ib-process-step {
+    padding: 0 5px;
+  }
+
+  .ib-process-step h3 {
+    font-size: 19px;
+  }
+
+  .ib-process-step p {
+    font-size: 13px;
+  }
+}
+
+/* ===================================
+   TABLET RESPONSIVE
+=================================== */
+
+@media (max-width: 900px) {
+  .ib-process-section {
+    padding: 60px 6%;
+  }
+
+  .ib-process-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 45px 25px;
+  }
+
+  .ib-process-timeline::before {
+    display: none;
+  }
+}
+
+/* ===================================
+   MOBILE RESPONSIVE
+=================================== */
+
+@media (max-width: 550px) {
+  .ib-process-section {
+    padding: 50px 5%;
+  }
+
+  .ib-process-heading {
+    margin-bottom: 35px;
+  }
+
+  .ib-process-heading h2 {
+    font-size: 28px;
+  }
+
+  .ib-process-heading p {
+    font-size: 14px;
+  }
+
+  .ib-process-timeline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 35px;
+  }
+
+  .ib-process-step {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
+    column-gap: 22px;
+    align-items: start;
+    text-align: left;
+    padding: 0 8px;
+  }
+
+  .ib-process-circle {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    width: 65px;
+    height: 65px;
+    margin: 0;
+    font-size: 25px;
+  }
+
+  .ib-process-circle::before {
+    inset: -5px;
+  }
+
+  .ib-process-number,
+  .ib-process-step h3,
+  .ib-process-step p {
+    grid-column: 2;
+  }
+
+  .ib-process-step h3 {
+    margin: 8px 0;
+    font-size: 19px;
+  }
+
+  .ib-process-step p {
+    max-width: 100%;
+    font-size: 13px;
+  }
+
+  .ib-process-button {
+    width: 100%;
+  }
+}
+
+/* ACCESSIBILITY */
+
+.ib-process-button:focus-visible {
+  outline: 2px solid #f5dda5;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ib-process-section *,
+  .ib-process-section *::before,
+  .ib-process-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ib-process-section [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

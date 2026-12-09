@@ -1,17 +1,24 @@
+
 const contact = {
   companyName: "InspireBliss Events",
 
-  phone: "+91 XXXXXXXXXX",
+  phone: "7505150000",
 
   whatsapp: "",
 
   email: "",
 
-  address: "Office address coming soon",
+  address: "",
 
-  instagram: "",
+  businessHours: "",
 
-  facebook: "",
+  instagram:
+    "https://www.instagram.com/inspirebliss.events/",
+
+  facebook:
+    "https://www.facebook.com/people/Inspire-Bliss-Events/100083349961669/",
+
+  googleMaps: "",
 };
 
 export default contact;
