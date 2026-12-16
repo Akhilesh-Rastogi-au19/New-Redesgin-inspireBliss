@@ -1,5 +1,5 @@
-
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 
@@ -23,6 +23,8 @@ import "swiper/css/pagination";
 import "swiper/css/navigation";
 
 import events from "../data/events";
+import caseStudies from "../data/caseStudies";
+
 import "./Gallery.css";
 
 // Automatically generate categories
@@ -30,23 +32,6 @@ const categories = [
   "All Events",
   ...new Set(events.map((event) => event.category)),
 ];
-
-// Event descriptions
-const descriptions = {
-  1: "A creative live event experience brought to life by InspireBliss Events.",
-
-  2: "A professional healthcare conference bringing experts and industry professionals together.",
-
-  3: "A premium corporate event experience reflecting sophistication and brand excellence.",
-
-  4: "A corporate gathering focused on collaboration and professional engagement.",
-
-  5: "An energetic sporting experience celebrating professional women's volleyball.",
-
-  6: "An exciting sports event filled with energy, teamwork and memorable moments.",
-
-  7: "A professional volleyball league experience celebrating sporting excellence.",
-};
 
 function Gallery() {
   const [activeCategory, setActiveCategory] =
@@ -80,7 +65,7 @@ function Gallery() {
     setCurrentImage(0);
   };
 
-  // Next image
+  // Next photo
   const nextImage = () => {
     if (!selectedEvent) return;
 
@@ -90,7 +75,7 @@ function Gallery() {
     );
   };
 
-  // Previous image
+  // Previous photo
   const previousImage = () => {
     if (!selectedEvent) return;
 
@@ -101,7 +86,7 @@ function Gallery() {
     );
   };
 
-  // Keyboard controls and body scroll lock
+  // Keyboard navigation and body scroll lock
   useEffect(() => {
     if (!selectedEvent) return;
 
@@ -213,22 +198,37 @@ function Gallery() {
           </span>
         </div>
 
+        {/* Empty State */}
+
+        {filteredEvents.length === 0 && (
+          <div className="ib-gallery-empty">
+            <FiImage />
+
+            <h3>Photos Coming Soon</h3>
+
+            <p>
+              More memorable events are on the way.
+            </p>
+          </div>
+        )}
+
         {/* Event Cards */}
 
         <div className="ib-gallery-grid">
+          {filteredEvents.map((event) => {
 
-          {filteredEvents.map((event) => (
-            <article
-              key={event.id}
-              className="ib-event-card"
-            >
+            // Match case study with event ID
+            const study = caseStudies[event.id];
 
-              {/* Event Image Slider */}
+            return (
+              <article
+                key={event.id}
+                className="ib-event-card"
+              >
 
-              <div className="ib-event-visual">
+                {/* Event Image Slider */}
 
-                {event.images.length > 0 ? (
-
+                <div className="ib-event-visual">
                   <Swiper
                     modules={[
                       Autoplay,
@@ -244,13 +244,17 @@ function Gallery() {
                     }
                     pagination={
                       event.images.length > 1
-                        ? { clickable: true }
+                        ? {
+                            clickable: true,
+                            dynamicBullets: true,
+                          }
                         : false
                     }
                     autoplay={
                       event.images.length > 1
                         ? {
-                            delay: 4000 + event.id * 300,
+                            delay:
+                              4000 + event.id * 150,
                             disableOnInteraction: false,
                             pauseOnMouseEnter: true,
                           }
@@ -258,7 +262,6 @@ function Gallery() {
                     }
                     className="ib-event-swiper"
                   >
-
                     {event.images.map(
                       (image, index) => (
                         <SwiperSlide
@@ -276,82 +279,98 @@ function Gallery() {
                               src={image}
                               alt={`${event.title} - Photo ${index + 1}`}
                               loading="lazy"
+                              decoding="async"
                             />
                           </button>
                         </SwiperSlide>
                       )
                     )}
-
                   </Swiper>
 
-                ) : (
+                  {/* Category Badge */}
 
-                  <div className="ib-event-placeholder">
-                    <FiImage />
-                    <span>Photos coming soon</span>
-                  </div>
-
-                )}
-
-                {/* Category Badge */}
-
-                <span className="ib-event-category">
-                  {event.category}
-                </span>
-
-                {/* Photo Counter */}
-
-                <span className="ib-event-photo-count">
-                  <FiImage />
-                  {event.images.length} Photos
-                </span>
-
-              </div>
-
-              {/* Event Content */}
-
-              <div className="ib-event-content">
-
-                <span className="ib-event-label">
-                  INSPIREBLISS EXPERIENCE
-                </span>
-
-                <h3>{event.title}</h3>
-
-                <p>
-                  {descriptions[event.id] ||
-                    "A memorable event experience by InspireBliss Events."}
-                </p>
-
-                <div className="ib-event-footer">
-
-                  <button
-                    type="button"
-                    className="ib-view-photos"
-                    disabled={!event.images.length}
-                    onClick={() => openGallery(event)}
+                  <span
+                    className="ib-event-category"
+                    title={event.category}
                   >
+                    {event.category}
+                  </span>
+
+                  {/* Photo Count */}
+
+                  <span className="ib-event-photo-count">
                     <FiImage />
-                    View Photos
-                  </button>
-
-                  <a
-                    href="#contact"
-                    className="ib-event-inquiry"
-                  >
-                    Plan Similar Event
-                    <FiArrowUpRight />
-                  </a>
-
+                    {event.images.length} Photos
+                  </span>
                 </div>
 
-              </div>
+                {/* Event Content */}
 
-            </article>
-          ))}
+                <div className="ib-event-content">
+                  <span className="ib-event-label">
+                    INSPIREBLISS EXPERIENCE
+                  </span>
 
+                  <h3>
+                    {study?.title || event.title}
+                  </h3>
+
+                  {/* Case Study Heading */}
+
+                  {study && (
+                    <h4 className="ib-event-study-heading">
+                      {study.heading}
+                    </h4>
+                  )}
+
+                  {/* Case Study Description */}
+
+                  <p className="ib-event-description">
+                    {study?.description ||
+                      "A memorable event experience by InspireBliss Events."}
+                  </p>
+
+                  {/* Event Footer Buttons */}
+
+                  <div className="ib-event-footer">
+
+                    {/* View Photos */}
+
+                    <button
+                      type="button"
+                      className="ib-view-photos"
+                      onClick={() => openGallery(event)}
+                    >
+                      <FiImage />
+                      View Photos
+                    </button>
+
+                    {/* Read Case Study */}
+
+                    {study ? (
+                      <Link
+                        to={`/case-study/${study.slug}`}
+                        className="ib-read-case-study"
+                      >
+                        Read Case Study
+                        <FiArrowUpRight />
+                      </Link>
+                    ) : (
+                      <a
+                        href="#contact"
+                        className="ib-event-inquiry"
+                      >
+                        Plan Similar Event
+                        <FiArrowUpRight />
+                      </a>
+                    )}
+
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
-
       </div>
 
       {/* Fullscreen Photo Gallery */}
@@ -371,7 +390,6 @@ function Gallery() {
             className="ib-lightbox-header"
             onClick={(e) => e.stopPropagation()}
           >
-
             <div>
               <span>{selectedEvent.category}</span>
               <h3>{selectedEvent.title}</h3>
@@ -386,7 +404,6 @@ function Gallery() {
             >
               <FiX />
             </button>
-
           </div>
 
           {/* Fullscreen Image */}
@@ -395,7 +412,6 @@ function Gallery() {
             className="ib-lightbox-main"
             onClick={(e) => e.stopPropagation()}
           >
-
             {selectedEvent.images.length > 1 && (
               <button
                 type="button"
@@ -423,7 +439,6 @@ function Gallery() {
                 <FiChevronRight />
               </button>
             )}
-
           </div>
 
           {/* Image Counter */}
@@ -442,7 +457,6 @@ function Gallery() {
             className="ib-lightbox-thumbnails"
             onClick={(e) => e.stopPropagation()}
           >
-
             {selectedEvent.images.map(
               (image, index) => (
                 <button
@@ -467,12 +481,9 @@ function Gallery() {
                 </button>
               )
             )}
-
           </div>
-
         </div>
       )}
-
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 
 import {
   FiInstagram,
@@ -15,12 +16,12 @@ import contact from "../data/contact";
 import "./Footer.css";
 
 const quickLinks = [
-  { title: "Home", link: "#home" },
-  { title: "About Us", link: "#about" },
-  { title: "Our Services", link: "#services" },
-  { title: "Our Portfolio", link: "#gallery" },
-  { title: "Our Process", link: "#process" },
-  { title: "Contact Us", link: "#contact" },
+  { title: "Home", link: "/#home" },
+  { title: "About Us", link: "/#about" },
+  { title: "Our Services", link: "/#services" },
+  { title: "Our Portfolio", link: "/#gallery" },
+  { title: "Our Process", link: "/#process" },
+  { title: "Contact Us", link: "/#contact" },
 ];
 
 const services = [
@@ -35,7 +36,7 @@ const services = [
 function Footer() {
   const year = new Date().getFullYear();
 
-  const whatsappNumber = contact.whatsapp.replace(/\D/g, "");
+  const whatsappNumber = (contact.whatsapp || "").replace(/\D/g, "");
 
   const whatsappLink = whatsappNumber
     ? `https://wa.me/${whatsappNumber}`
@@ -52,10 +53,10 @@ function Footer() {
 
           <div className="ib-footer-brand">
 
-            <a href="#home" className="ib-footer-logo">
+            <Link to="/#home" className="ib-footer-logo">
               Inspire<span>Bliss</span>
               <small>EVENTS</small>
-            </a>
+            </Link>
 
             <p>
               Creating extraordinary experiences through
@@ -120,10 +121,10 @@ function Footer() {
             <ul>
               {quickLinks.map((item) => (
                 <li key={item.title}>
-                  <a href={item.link}>
+                  <Link to={item.link}>
                     <FiChevronRight />
                     {item.title}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -139,10 +140,10 @@ function Footer() {
             <ul>
               {services.map((service) => (
                 <li key={service}>
-                  <a href="#services">
+                  <Link to="/#services">
                     <FiChevronRight />
                     {service}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -214,13 +215,25 @@ function Footer() {
             All rights reserved.
           </p>
 
-          <a
-            href="#home"
+          <button
+            type="button"
             className="ib-footer-back-top"
+            onClick={() =>
+              window.scrollTo({
+                top: 0,
+                behavior: "smooth",
+              })
+            }
+            style={{
+              background: "transparent",
+              border: "none",
+              cursor: "pointer",
+              fontFamily: "inherit",
+            }}
           >
             Back to Top
             <FiArrowUp />
-          </a>
+          </button>
 
         </div>
 

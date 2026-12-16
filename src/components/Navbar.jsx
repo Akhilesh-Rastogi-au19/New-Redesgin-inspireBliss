@@ -1,6 +1,7 @@
-
 import { useState } from "react";
-import logo from "../assets/banners/logo.png"
+import { Link } from "react-router-dom";
+
+import logo from "../assets/banners/logo.png";
 
 import {
   FiHome,
@@ -14,11 +15,11 @@ import {
 } from "react-icons/fi";
 
 const navLinks = [
-  { name: "Home", href: "#home", icon: FiHome },
-  { name: "Services", href: "#services", icon: FiBriefcase },
-  { name: "Portfolio", href: "#gallery", icon: FiImage },
-  { name: "Why Us", href: "#about", icon: FiHelpCircle },
-  { name: "Contact", href: "#contact", icon: FiPhoneCall },
+  { name: "Home", href: "/#home", icon: FiHome },
+  { name: "Services", href: "/#services", icon: FiBriefcase },
+  { name: "Portfolio", href: "/#gallery", icon: FiImage },
+  { name: "Why Us", href: "/#about", icon: FiHelpCircle },
+  { name: "Contact", href: "/#contact", icon: FiPhoneCall },
 ];
 
 function Navbar() {
@@ -29,46 +30,55 @@ function Navbar() {
       <div className="ib-navbar-container">
 
         {/* Logo */}
-        <a href="#home" className="ib-logo">
+
+        <Link
+          to="/#home"
+          className="ib-logo"
+          onClick={() => setMenuOpen(false)}
+        >
           <img
             src={logo}
             alt="InspireBliss Events Private Limited"
             className="ib-logo-image"
           />
-        </a>
+        </Link>
 
         {/* Navigation */}
+
         <nav
           id="ib-navigation"
           className={`ib-nav-links ${menuOpen ? "active" : ""}`}
         >
           {navLinks.map(({ name, href, icon: Icon }) => (
-            <a
+            <Link
               key={name}
-              href={href}
+              to={href}
               className="ib-nav-item"
               onClick={() => setMenuOpen(false)}
             >
               <Icon />
               <span>{name}</span>
-            </a>
+            </Link>
           ))}
 
           {/* Plan Event Button */}
-          <a
-            href="#contact"
+
+          <Link
+            to="/#contact"
             className="ib-nav-cta"
             onClick={() => setMenuOpen(false)}
           >
             <FiPlus />
             <span>Plan Event</span>
-          </a>
+          </Link>
         </nav>
 
         {/* Mobile Menu */}
+
         <button
+          type="button"
           className="ib-menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => setMenuOpen((prev) => !prev)}
           aria-label="Toggle navigation"
           aria-expanded={menuOpen}
           aria-controls="ib-navigation"

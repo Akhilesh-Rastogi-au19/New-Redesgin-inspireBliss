@@ -1,11 +1,10 @@
-
-/* ===================================
+/* =====================================
    INSPIREBLISS GALLERY SECTION
-=================================== */
+===================================== */
 
 .ib-gallery-section {
   position: relative;
-  padding: 80px 6%;
+  padding: 65px 6%;
   background: #080b12;
   color: #f8f5ec;
   font-family: "Outfit", sans-serif;
@@ -18,13 +17,13 @@
 
 .ib-gallery-container {
   position: relative;
-  max-width: 1320px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
-/* ===================================
+/* =====================================
    SECTION HEADING
-=================================== */
+===================================== */
 
 .ib-gallery-heading {
   max-width: 850px;
@@ -71,9 +70,9 @@
   line-height: 1.8;
 }
 
-/* ===================================
+/* =====================================
    CATEGORY FILTERS
-=================================== */
+===================================== */
 
 .ib-gallery-filters {
   display: flex;
@@ -85,7 +84,7 @@
 }
 
 .ib-filter-button {
-  padding: 11px 22px;
+  padding: 11px 20px;
   border: 1px solid rgba(212, 175, 55, 0.18);
   border-radius: 50px;
   background: #12151d;
@@ -123,9 +122,9 @@
     0 4px 20px rgba(212, 175, 55, 0.15);
 }
 
-/* ===================================
+/* =====================================
    EVENT COUNTER
-=================================== */
+===================================== */
 
 .ib-gallery-results {
   display: flex;
@@ -138,19 +137,46 @@
   font-size: 12px;
 }
 
-/* ===================================
-   EVENTS GRID
-=================================== */
+/* =====================================
+   EMPTY GALLERY
+===================================== */
+
+.ib-gallery-empty {
+  padding: 60px 20px;
+  text-align: center;
+  background: #12151d;
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 15px;
+}
+
+.ib-gallery-empty svg {
+  font-size: 40px;
+  color: #d4af37;
+}
+
+.ib-gallery-empty h3 {
+  margin: 15px 0 8px;
+  color: #f8f5ec;
+}
+
+.ib-gallery-empty p {
+  color: #9296a3;
+  font-size: 14px;
+}
+
+/* =====================================
+   EVENT GRID
+===================================== */
 
 .ib-gallery-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
-/* ===================================
+/* =====================================
    EVENT CARD
-=================================== */
+===================================== */
 
 .ib-event-card {
   position: relative;
@@ -165,7 +191,7 @@
   );
 
   border: 1px solid rgba(212, 175, 55, 0.14);
-  border-radius: 18px;
+  border-radius: 14px;
   overflow: hidden;
 
   transition:
@@ -196,14 +222,14 @@
   }
 }
 
-/* ===================================
+/* =====================================
    EVENT IMAGE AREA
-=================================== */
+===================================== */
 
 .ib-event-visual {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #151821;
 }
@@ -212,7 +238,7 @@
   width: 100%;
   height: 100%;
 
-  --swiper-navigation-size: 16px;
+  --swiper-navigation-size: 14px;
   --swiper-navigation-color: #f8f5ec;
   --swiper-pagination-color: #d4af37;
 }
@@ -239,7 +265,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-
   transition: transform 0.7s ease;
 }
 
@@ -261,17 +286,19 @@
   pointer-events: none;
 }
 
-/* ===================================
+/* =====================================
    CATEGORY BADGE
-=================================== */
+===================================== */
 
 .ib-event-category {
   position: absolute;
-  top: 16px;
-  left: 16px;
+  top: 12px;
+  left: 12px;
   z-index: 5;
 
-  padding: 8px 13px;
+  max-width: calc(100% - 115px);
+
+  padding: 6px 10px;
   border-radius: 6px;
 
   background: rgba(8, 11, 18, 0.78);
@@ -280,51 +307,56 @@
   border: 1px solid rgba(212, 175, 55, 0.3);
 
   color: #f5dda5;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 500;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 
   pointer-events: none;
 }
 
-/* ===================================
+/* =====================================
    PHOTO COUNTER
-=================================== */
+===================================== */
 
 .ib-event-photo-count {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 12px;
+  right: 12px;
   z-index: 5;
 
   display: inline-flex;
   align-items: center;
   gap: 6px;
 
-  padding: 8px 12px;
+  padding: 6px 9px;
   border-radius: 6px;
 
   background: rgba(8, 11, 18, 0.78);
   backdrop-filter: blur(12px);
 
   color: #f8f5ec;
-  font-size: 11px;
+  font-size: 10px;
 
+  white-space: nowrap;
   pointer-events: none;
 }
 
 .ib-event-photo-count svg {
-  font-size: 14px;
+  font-size: 12px;
   color: #d4af37;
 }
 
-/* ===================================
-   SWIPER NAVIGATION BUTTONS
-=================================== */
+/* =====================================
+   SWIPER NAVIGATION
+===================================== */
 
 .ib-event-swiper .swiper-button-prev,
 .ib-event-swiper .swiper-button-next {
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
 
   background: rgba(8, 11, 18, 0.7);
   backdrop-filter: blur(10px);
@@ -340,23 +372,23 @@
 }
 
 .ib-event-swiper .swiper-button-prev {
-  left: 14px;
+  left: 10px;
 }
 
 .ib-event-swiper .swiper-button-next {
-  right: 14px;
+  right: 10px;
 }
 
 .ib-event-swiper .swiper-button-prev::after,
 .ib-event-swiper .swiper-button-next::after {
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 700;
 }
 
 .ib-event-swiper .swiper-button-prev svg,
 .ib-event-swiper .swiper-button-next svg {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
 }
 
 .ib-event-swiper .swiper-button-prev:hover,
@@ -365,106 +397,72 @@
   color: #080b12;
 }
 
-/* ===================================
-   SWIPER PAGINATION DOTS
-=================================== */
+/* =====================================
+   PAGINATION DOTS
+===================================== */
 
 .ib-event-swiper .swiper-pagination {
-  bottom: 15px !important;
-  padding: 0 40px;
+  bottom: 10px !important;
 }
 
 .ib-event-swiper .swiper-pagination-bullet {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   background: #ffffff;
   opacity: 0.5;
-
-  transition:
-    width 0.3s ease,
-    background 0.3s ease;
 }
 
 .ib-event-swiper .swiper-pagination-bullet-active {
-  width: 23px;
-  border-radius: 10px;
   background: #d4af37;
   opacity: 1;
 }
 
-/* ===================================
-   EMPTY IMAGE PLACEHOLDER
-=================================== */
-
-.ib-event-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-
-  width: 100%;
-  height: 100%;
-
-  color: #9296a3;
-  background: #151821;
-}
-
-.ib-event-placeholder svg {
-  color: #d4af37;
-  font-size: 42px;
-}
-
-.ib-event-placeholder span {
-  font-size: 14px;
-}
-
-/* ===================================
-   EVENT CARD CONTENT
-=================================== */
+/* =====================================
+   EVENT CONTENT
+===================================== */
 
 .ib-event-content {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 25px;
+  padding: 18px;
 }
 
 .ib-event-label {
   color: #d4af37;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 500;
-  letter-spacing: 1.8px;
+  letter-spacing: 1.3px;
 }
 
 .ib-event-content h3 {
-  margin: 12px 0 10px;
+  margin: 10px 0 8px;
   color: #f8f5ec;
-  font-size: clamp(20px, 1.7vw, 25px);
+  font-size: 18px;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.4;
 }
 
 .ib-event-content p {
-  margin: 0 0 22px;
+  margin: 0 0 16px;
   color: #a5a8b2;
-  font-size: 14px;
-  line-height: 1.75;
+  font-size: 13px;
+  line-height: 1.65;
 }
 
-/* ===================================
+/* =====================================
    EVENT CARD FOOTER
-=================================== */
+===================================== */
 
 .ib-event-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 10px;
 
   margin-top: auto;
-  padding-top: 18px;
+  padding-top: 14px;
 
   border-top: 1px solid rgba(212, 175, 55, 0.12);
 }
@@ -475,9 +473,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
 
-  padding: 11px 17px;
+  padding: 9px 12px;
 
   border: 1px solid rgba(212, 175, 55, 0.3);
   border-radius: 7px;
@@ -486,7 +484,7 @@
   color: #d4af37;
 
   font-family: inherit;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 500;
 
   cursor: pointer;
@@ -497,28 +495,23 @@
 }
 
 .ib-view-photos svg {
-  font-size: 16px;
+  font-size: 14px;
 }
 
-.ib-view-photos:hover:not(:disabled) {
+.ib-view-photos:hover {
   background: #d4af37;
   color: #080b12;
 }
 
-.ib-view-photos:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-/* PLAN SIMILAR EVENT LINK */
+/* PLAN SIMILAR EVENT */
 
 .ib-event-inquiry {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
 
   color: #d4af37;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 500;
   text-decoration: none;
 
@@ -526,7 +519,7 @@
 }
 
 .ib-event-inquiry svg {
-  font-size: 17px;
+  font-size: 14px;
   transition: transform 0.3s ease;
 }
 
@@ -538,9 +531,9 @@
   transform: translate(3px, -3px);
 }
 
-/* ===================================
+/* =====================================
    FULLSCREEN PHOTO GALLERY
-=================================== */
+===================================== */
 
 .ib-lightbox {
   position: fixed;
@@ -553,6 +546,7 @@
   gap: 15px;
 
   width: 100%;
+  height: 100vh;
   height: 100dvh;
   padding: 25px 5%;
 
@@ -575,9 +569,9 @@
   }
 }
 
-/* ===================================
+/* =====================================
    LIGHTBOX HEADER
-=================================== */
+===================================== */
 
 .ib-lightbox-header {
   display: flex;
@@ -634,9 +628,9 @@
   color: #080b12;
 }
 
-/* ===================================
+/* =====================================
    LIGHTBOX MAIN IMAGE
-=================================== */
+===================================== */
 
 .ib-lightbox-main {
   position: relative;
@@ -668,15 +662,16 @@
     0 15px 60px rgba(0, 0, 0, 0.4);
 }
 
-/* ===================================
-   LIGHTBOX PREVIOUS / NEXT BUTTONS
-=================================== */
+/* =====================================
+   LIGHTBOX NAVIGATION
+===================================== */
 
 .ib-lightbox-prev,
 .ib-lightbox-next {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
+  z-index: 2;
 
   display: flex;
   align-items: center;
@@ -713,9 +708,9 @@
   color: #080b12;
 }
 
-/* ===================================
+/* =====================================
    LIGHTBOX IMAGE COUNTER
-=================================== */
+===================================== */
 
 .ib-lightbox-counter {
   flex-shrink: 0;
@@ -730,9 +725,9 @@
   font-weight: 500;
 }
 
-/* ===================================
+/* =====================================
    LIGHTBOX THUMBNAILS
-=================================== */
+===================================== */
 
 .ib-lightbox-thumbnails {
   display: flex;
@@ -787,66 +782,46 @@
   opacity: 1;
 }
 
-/* ===================================
+/* =====================================
    LAPTOP RESPONSIVE
-=================================== */
+===================================== */
 
 @media (max-width: 1440px) {
   .ib-gallery-container {
-    max-width: 1200px;
-  }
-
-  .ib-gallery-grid {
-    gap: 24px;
-  }
-
-  .ib-event-content {
-    padding: 22px;
-  }
-}
-
-@media (max-width: 1200px) {
-  .ib-gallery-grid {
-    gap: 20px;
-  }
-
-  .ib-event-content h3 {
-    font-size: 22px;
-  }
-
-  .ib-event-content p {
-    font-size: 13px;
-  }
-
-  .ib-event-footer {
-    gap: 12px;
-  }
-
-  .ib-event-inquiry {
-    font-size: 12px;
-  }
-}
-
-/* ===================================
-   TABLET RESPONSIVE
-=================================== */
-
-@media (max-width: 900px) {
-  .ib-gallery-section {
-    padding: 60px 5%;
+    max-width: 1150px;
   }
 
   .ib-gallery-grid {
     gap: 18px;
   }
+}
 
+@media (max-width: 1200px) {
   .ib-event-content {
-    padding: 20px;
+    padding: 16px;
+  }
+
+  .ib-event-content h3 {
+    font-size: 17px;
   }
 
   .ib-event-footer {
-    align-items: flex-start;
-    flex-direction: column;
+    flex-wrap: wrap;
+  }
+}
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 1000px) {
+  .ib-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .ib-gallery-section {
+    padding: 60px 5%;
   }
 
   .ib-filter-button {
@@ -859,9 +834,9 @@
   }
 }
 
-/* ===================================
+/* =====================================
    MOBILE RESPONSIVE
-=================================== */
+===================================== */
 
 @media (max-width: 650px) {
   .ib-gallery-section {
@@ -897,7 +872,7 @@
 
   .ib-gallery-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
+    gap: 20px;
   }
 
   .ib-event-card {
@@ -905,19 +880,19 @@
   }
 
   .ib-event-visual {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
   }
 
   .ib-event-content {
-    padding: 20px;
+    padding: 18px;
   }
 
   .ib-event-content h3 {
-    font-size: 21px;
+    font-size: 19px;
   }
 
   .ib-event-content p {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .ib-event-footer {
@@ -925,33 +900,7 @@
     align-items: center;
   }
 
-  .ib-event-category,
-  .ib-event-photo-count {
-    top: 12px;
-    font-size: 10px;
-    padding: 7px 10px;
-  }
-
-  .ib-event-category {
-    left: 12px;
-  }
-
-  .ib-event-photo-count {
-    right: 12px;
-  }
-
-  .ib-event-swiper .swiper-button-prev,
-  .ib-event-swiper .swiper-button-next {
-    width: 30px;
-    height: 30px;
-  }
-
-  .ib-event-swiper .swiper-button-prev::after,
-  .ib-event-swiper .swiper-button-next::after {
-    font-size: 11px;
-  }
-
-  /* MOBILE FULLSCREEN GALLERY */
+  /* Mobile Fullscreen Gallery */
 
   .ib-lightbox {
     padding: 18px 4%;
@@ -960,6 +909,10 @@
 
   .ib-lightbox-header h3 {
     font-size: 19px;
+  }
+
+  .ib-lightbox-header span {
+    font-size: 9px;
   }
 
   .ib-lightbox-close {
@@ -980,7 +933,6 @@
 
   .ib-lightbox-prev,
   .ib-lightbox-next {
-    z-index: 2;
     width: 34px;
     height: 34px;
     font-size: 21px;
@@ -1015,9 +967,9 @@
   }
 }
 
-/* ===================================
+/* =====================================
    ACCESSIBILITY
-=================================== */
+===================================== */
 
 .ib-gallery-section button:focus-visible,
 .ib-gallery-section a:focus-visible {
@@ -1036,231 +988,5 @@
   .ib-gallery-section [data-aos] {
     opacity: 1 !important;
     transform: none !important;
-  }
-}
-
-
-
-/* ===================================
-   COMPACT GALLERY SIZE FIX
-=================================== */
-
-.ib-gallery-section {
-  padding: 65px 6%;
-}
-
-.ib-gallery-container {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-/* THREE CARDS PER ROW */
-
-.ib-gallery-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-/* COMPACT CARD */
-
-.ib-event-card {
-  border-radius: 14px;
-  min-width: 0;
-}
-
-/* SMALLER IMAGE SIZE */
-
-.ib-event-visual {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-}
-
-/* COMPACT CARD CONTENT */
-
-.ib-event-content {
-  padding: 18px;
-}
-
-.ib-event-label {
-  font-size: 9px;
-  letter-spacing: 1.3px;
-}
-
-.ib-event-content h3 {
-  margin: 10px 0 8px;
-  font-size: 18px;
-  line-height: 1.4;
-  font-weight: 600;
-}
-
-.ib-event-content p {
-  margin: 0 0 16px;
-  font-size: 13px;
-  line-height: 1.65;
-}
-
-/* SMALL CATEGORY BADGES */
-
-.ib-event-category {
-  top: 12px;
-  left: 12px;
-  padding: 6px 10px;
-  font-size: 10px;
-}
-
-.ib-event-photo-count {
-  top: 12px;
-  right: 12px;
-  padding: 6px 9px;
-  font-size: 10px;
-}
-
-.ib-event-photo-count svg {
-  font-size: 12px;
-}
-
-/* SMALL SLIDER ARROWS */
-
-.ib-event-swiper .swiper-button-prev,
-.ib-event-swiper .swiper-button-next {
-  width: 30px;
-  height: 30px;
-}
-
-.ib-event-swiper .swiper-button-prev {
-  left: 10px;
-}
-
-.ib-event-swiper .swiper-button-next {
-  right: 10px;
-}
-
-.ib-event-swiper .swiper-button-prev::after,
-.ib-event-swiper .swiper-button-next::after {
-  font-size: 11px;
-}
-
-/* PAGINATION DOTS */
-
-.ib-event-swiper .swiper-pagination {
-  bottom: 10px !important;
-}
-
-.ib-event-swiper .swiper-pagination-bullet {
-  width: 5px;
-  height: 5px;
-}
-
-.ib-event-swiper .swiper-pagination-bullet-active {
-  width: 17px;
-}
-
-/* COMPACT CARD FOOTER */
-
-.ib-event-footer {
-  flex-direction: row;
-  align-items: center;
-  gap: 10px;
-  padding-top: 14px;
-}
-
-.ib-view-photos {
-  padding: 9px 12px;
-  font-size: 11px;
-  gap: 6px;
-}
-
-.ib-view-photos svg {
-  font-size: 14px;
-}
-
-.ib-event-inquiry {
-  font-size: 11px;
-  gap: 5px;
-}
-
-.ib-event-inquiry svg {
-  font-size: 14px;
-}
-
-/* ===================================
-   LAPTOP RESPONSIVE
-=================================== */
-
-@media (max-width: 1440px) {
-  .ib-gallery-container {
-    max-width: 1150px;
-  }
-
-  .ib-gallery-grid {
-    gap: 18px;
-  }
-}
-
-@media (max-width: 1200px) {
-  .ib-event-content {
-    padding: 16px;
-  }
-
-  .ib-event-content h3 {
-    font-size: 17px;
-  }
-
-  .ib-event-footer {
-    flex-wrap: wrap;
-  }
-}
-
-/* ===================================
-   TABLET RESPONSIVE
-=================================== */
-
-@media (max-width: 1000px) {
-  .ib-gallery-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-  }
-}
-
-/* ===================================
-   MOBILE RESPONSIVE
-=================================== */
-
-@media (max-width: 650px) {
-  .ib-gallery-section {
-    padding: 50px 5%;
-  }
-
-  .ib-gallery-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
-
-  .ib-event-visual {
-    aspect-ratio: 16 / 10;
-  }
-
-  .ib-event-content {
-    padding: 18px;
-  }
-
-  .ib-event-content h3 {
-    font-size: 19px;
-  }
-
-  .ib-event-content p {
-    font-size: 13px;
-  }
-}
-
-@media (max-width: 380px) {
-  .ib-event-footer {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .ib-event-inquiry {
-    justify-content: center;
   }
 }

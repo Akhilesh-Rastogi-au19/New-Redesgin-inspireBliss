@@ -23,349 +23,172 @@ body {
   color: var(--ib-white);
   font-family: var(--ib-font);
 }
-
-/* =========================
-   FLOATING NAVBAR
-========================= */
-
+/* FIXED UNIFIED TRANSPARENT NAVBAR */
 .ib-navbar {
   position: fixed;
-  top: 22px;
+  top: 18px;
   left: 0;
   width: 100%;
-  z-index: 1000;
   padding: 0 24px;
-  box-sizing: border-box;
+  z-index: 1000;
   background: transparent;
-  font-family: var(--ib-font);
+  box-sizing: border-box;
 }
-
 .ib-navbar-container {
+  position: relative;
+  width: 100%;
   max-width: 1440px;
+  min-height: 85px;
   margin: 0 auto;
+  padding: 8px 20px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 24px;
-}
-
-/* =========================
-   TRANSPARENT LOGO
-========================= */
-
-.ib-navbar .ib-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 15px 28px;
-
-  background: rgba(255, 255, 255, 0.04);
-
+  justify-content: space-between;
+  gap: 20px;
+  background: rgba(8, 11, 18, 0.10);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 28px;
-
-  color: var(--ib-orange);
-  font-size: 30px;
-  font-weight: 900;
-  letter-spacing: -1.5px;
-  line-height: 1.2;
-
-  text-decoration: none;
-  white-space: nowrap;
-
-  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 20px;
+  box-sizing: border-box;
 }
-
-.ib-navbar .ib-logo:hover {
-  background: rgba(255, 118, 41, 0.08);
-  border-color: rgba(255, 118, 41, 0.3);
+.ib-logo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 230px;
+  height: 68px;
+  flex-shrink: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
-
-/* =========================
-   GLASS NAVIGATION
-========================= */
-
+.ib-logo-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: left center;
+  transform: none;
+  mix-blend-mode: screen;
+}
 .ib-nav-links {
   display: flex;
   align-items: center;
-  gap: 10px;
-
-  padding: 8px;
-
-  background: rgba(10, 10, 14, 0.30);
-
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: 30px;
-
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
-
-/* =========================
-   NAVIGATION ITEMS
-========================= */
-
 .ib-navbar .ib-nav-links .ib-nav-item {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  gap: 12px;
-  padding: 13px 22px;
-
-  background: rgba(255, 255, 255, 0.035);
-
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-
-  color: #ffffff;
+  gap: 8px;
+  padding: 13px 14px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #f8f5ec;
   font-size: 15px;
   font-weight: 600;
-  line-height: 1.4;
-
   text-decoration: none;
   white-space: nowrap;
-
-  transition: all 0.3s ease;
+  transition: background .25s, color .25s, border-color .25s;
 }
-
-/* =========================
-   NAVIGATION ICONS
-========================= */
-
-.ib-navbar .ib-nav-item svg {
-  width: 22px;
-  height: 22px;
+.ib-navbar .ib-nav-item svg, .ib-nav-cta svg {
+  width: 21px;
+  height: 21px;
   flex-shrink: 0;
-  display: block;
 }
-
-.ib-navbar .ib-nav-item span {
-  display: inline-block;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-/* =========================
-   NAVIGATION HOVER
-========================= */
-
 .ib-navbar .ib-nav-links .ib-nav-item:hover {
-  background: rgba(255, 118, 41, 0.10);
-  border-color: rgba(255, 118, 41, 0.35);
-  color: var(--ib-orange);
-
-  transform: translateY(-2px);
-
-  box-shadow: 0 4px 20px rgba(255, 118, 41, 0.08);
+  color: #d4af37;
+  background: rgba(212, 175, 55, .08);
+  border-color: rgba(212, 175, 55, .15);
 }
-
-/* =========================
-   PLAN EVENT BUTTON
-========================= */
-
 .ib-navbar .ib-nav-links .ib-nav-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  gap: 12px;
-  padding: 14px 26px;
-
-  background: linear-gradient(
-    135deg,
-    #ff7629,
-    #ff9254
-  );
-
-  border: 1px solid transparent;
-  border-radius: 22px;
-
-  color: #ffffff;
+  gap: 10px;
+  padding: 15px 22px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #b88a30, #f4d77d, #d4af37);
+  color: #080b12;
   font-size: 15px;
   font-weight: 700;
-
   text-decoration: none;
   white-space: nowrap;
-
-  box-shadow: 0 4px 20px rgba(255, 118, 41, 0.20);
-
-  transition: all 0.3s ease;
+  transition: transform .25s, box-shadow .25s;
 }
-
-.ib-nav-cta svg {
-  width: 23px;
-  height: 23px;
-  flex-shrink: 0;
-}
-
 .ib-navbar .ib-nav-links .ib-nav-cta:hover {
-  color: #ffffff;
-
   transform: translateY(-2px);
-
-  box-shadow: 0 5px 30px rgba(255, 118, 41, 0.40);
+  box-shadow: 0 5px 20px rgba(212, 175, 55, .25);
 }
-
-/* =========================
-   MOBILE MENU BUTTON
-========================= */
-
 .ib-menu-toggle {
   display: none;
   align-items: center;
   justify-content: center;
-
-  width: 48px;
-  height: 48px;
-
-  background: rgba(255, 255, 255, 0.06);
-
-  color: #ffffff;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  color: #d4af37;
   border: 1px solid var(--ib-border);
-  border-radius: 15px;
-
+  border-radius: 12px;
   font-size: 25px;
   cursor: pointer;
 }
-
-/* =========================
-   TABLET & MOBILE
-========================= */
-
+@media (min-width: 1201px) and (max-width: 1350px) {
+  .ib-logo { width: 190px; }
+  .ib-navbar-container { gap: 12px; }
+  .ib-nav-links { gap: 4px; }
+  .ib-navbar .ib-nav-links .ib-nav-item { padding: 12px 9px; font-size: 14px; }
+}
 @media (max-width: 1200px) {
-  .ib-navbar {
-    top: 15px;
-    padding: 0 18px;
-  }
-
-  .ib-navbar-container {
-    justify-content: space-between;
-
-    padding: 10px;
-    gap: 12px;
-
-    background: rgba(12, 12, 15, 0.75);
-
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    border-radius: 24px;
-  }
-
-  .ib-navbar .ib-logo {
-    padding: 8px 12px;
-
-    font-size: 25px;
-
-    border: none;
-    background: transparent;
-
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-
-  .ib-menu-toggle {
-    display: flex;
-    flex-shrink: 0;
-  }
-
+  .ib-navbar { top: 12px; padding: 0 15px; }
+  .ib-navbar-container { min-height: 74px; padding: 6px 15px; border-radius: 16px; }
+  .ib-logo { width: 180px; height: 60px; }
+  .ib-menu-toggle { display: flex; flex-shrink: 0; }
   .ib-nav-links {
     display: none;
-
     position: absolute;
-    top: calc(100% + 12px);
-    left: 18px;
-    right: 18px;
-
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
     flex-direction: column;
     align-items: stretch;
-
-    padding: 15px;
-    gap: 10px;
-
-    background: rgba(12, 12, 15, 0.96);
-
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    border-radius: 22px;
-
+    padding: 14px;
+    gap: 8px;
+    background: rgba(8, 11, 18, .96);
+    border: 1px solid var(--ib-border);
+    border-radius: 16px;
     max-height: 75vh;
     overflow-y: auto;
   }
-
-  .ib-nav-links.active {
-    display: flex;
-  }
-
-  .ib-navbar .ib-nav-links .ib-nav-item {
-    justify-content: flex-start;
-    padding: 15px 20px;
-    gap: 12px;
-  }
-
-  .ib-navbar .ib-nav-links .ib-nav-cta {
-    margin-top: 5px;
-  }
+  .ib-nav-links.active { display: flex; }
+  .ib-navbar .ib-nav-links .ib-nav-item { justify-content: flex-start; padding: 14px; }
 }
-
-/* =========================
-   SMALL MOBILE
-========================= */
-
 @media (max-width: 480px) {
-  .ib-navbar {
-    padding: 0 12px;
-    top: 12px;
-  }
-
-  .ib-navbar .ib-logo {
-    font-size: 23px;
-  }
-
-  .ib-menu-toggle {
-    width: 42px;
-    height: 42px;
-  }
-
-  .ib-nav-links {
-    left: 12px;
-    right: 12px;
-  }
+  .ib-navbar { padding: 0 12px; }
+  .ib-logo { width: 160px; height: 55px; }
+  .ib-navbar-container { min-height: 70px; }
 }
-
-/* =========================
-   ACCESSIBILITY
-========================= */
-
-.ib-navbar a:focus-visible,
-.ib-menu-toggle:focus-visible {
-  outline: 2px solid var(--ib-orange);
+.ib-navbar a:focus-visible, .ib-menu-toggle:focus-visible {
+  outline: 2px solid #d4af37;
   outline-offset: 4px;
 }
-
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .ib-logo,
-  .ib-nav-item,
-  .ib-nav-cta {
-    transition: none;
-  }
+  html { scroll-behavior: auto; }
+  .ib-navbar .ib-nav-links .ib-nav-item, .ib-navbar .ib-nav-links .ib-nav-cta { transition: none; }
 }
-
-
 
 /* =====================================
    HERO SECTION
@@ -768,111 +591,31 @@ body {
 }
 
 
-/* ===================================
-   ORIGINAL COMPANY NAVBAR LOGO
-=================================== */
+/* LOGO LEFT ALIGNMENT */
+
+.ib-navbar-container {
+  padding-left: 8px;
+}
 
 .ib-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-
-  width: 210px;
-  height: 68px;
-  padding: 8px 14px;
-
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 24px;
-
-  backdrop-filter: blur(16px);
-  overflow: hidden;
+  margin-left: 0;
+  padding-left: 0;
+  justify-content: flex-start;
 }
 
 .ib-logo-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-
-  mix-blend-mode: screen;
-}
-
-/* TABLET */
-
-@media (max-width: 1200px) {
-  .ib-logo {
-    width: 190px;
-    height: 62px;
-  }
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-  .ib-logo {
-    width: 165px;
-    height: 55px;
-    padding: 6px 10px;
-    border-radius: 16px;
-  }
-}
-
-
-
-
-/* FINAL NAVBAR LOGO FIX */
-
-.ib-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 210px;
-  height: 68px;
-  padding: 0;
-
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 24px;
-
-  overflow: hidden;
-  flex-shrink: 0;
-  isolation: isolate;
-}
-
-.ib-logo-image {
-  display: block;
-
-  width: 150px;
-  height: 150px;
-  max-width: none;
-  max-height: none;
-  flex-shrink: 0;
-
-  object-fit: contain;
-  transform: translateY(4px);
-
-  mix-blend-mode: screen;
+  object-position: left center;
+  transform: translateX(-10px);
 }
 
 /* MOBILE RESPONSIVE */
 
-@media (max-width: 600px) {
-  .ib-logo {
-    width: 165px;
-    height: 55px;
-    padding: 0;
-    border-radius: 16px;
+@media (max-width: 1200px) {
+  .ib-navbar-container {
+    padding-left: 8px;
   }
 
   .ib-logo-image {
-    width: 120px;
-    height: 120px;
-    transform: translateY(3px);
+    transform: none;
   }
 }
-
-
