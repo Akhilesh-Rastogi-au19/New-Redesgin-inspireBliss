@@ -6,7 +6,7 @@ import {
   FiArrowUpRight,
 } from "react-icons/fi";
 
-import aboutImage from "../assets/banners/about.PNG";
+import aboutImage from "../assets/banners/about.png";
 import "./About.css";
 
 const features = [
