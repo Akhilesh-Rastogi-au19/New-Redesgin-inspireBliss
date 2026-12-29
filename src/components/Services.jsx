@@ -1,4 +1,3 @@
-
 import {
   FiGlobe,
   FiBriefcase,
@@ -6,7 +5,6 @@ import {
   FiActivity,
   FiGrid,
   FiAward,
-  FiArrowUpRight,
 } from "react-icons/fi";
 
 import "./Services.css";
@@ -59,7 +57,6 @@ const services = [
 function Services() {
   return (
     <section id="services" className="ib-services-section">
-
       <div className="ib-services-container">
 
         {/* Section Heading */}
@@ -87,7 +84,6 @@ function Services() {
         {/* Services Cards */}
 
         <div className="ib-services-grid">
-
           {services.map((service, index) => {
             const Icon = service.icon;
 
@@ -98,73 +94,29 @@ function Services() {
                 data-aos="fade-up"
                 data-aos-delay={index * 80}
               >
-
-                {/* Card Number */}
-
-                <span className="ib-service-number">
+                <span
+                  className="ib-service-number"
+                  aria-hidden="true"
+                >
                   {service.id}
                 </span>
 
-                {/* Service Icon */}
-
-                <div className="ib-service-icon">
+                <div
+                  className="ib-service-icon"
+                  aria-hidden="true"
+                >
                   <Icon />
                 </div>
-
-                {/* Service Content */}
 
                 <h3>{service.title}</h3>
 
                 <p>{service.description}</p>
-
-                {/* Service Link */}
-
-                <a
-                  href="#contact"
-                  className="ib-service-link"
-                >
-                  Discuss Your Event
-                  <FiArrowUpRight />
-                </a>
-
               </article>
             );
           })}
-
-        </div>
-
-        {/* Bottom CTA */}
-
-        <div
-          className="ib-services-cta"
-          data-aos="fade-up"
-        >
-
-          <div className="ib-services-cta-content">
-
-            <span>LET'S CREATE SOMETHING EXTRAORDINARY</span>
-
-            <h3>Have an event in mind?</h3>
-
-            <p>
-              Let's turn your vision into an unforgettable
-              experience.
-            </p>
-
-          </div>
-
-          <a
-            href="#contact"
-            className="ib-services-cta-button"
-          >
-            Plan Your Event
-            <FiArrowUpRight />
-          </a>
-
         </div>
 
       </div>
-
     </section>
   );
 }

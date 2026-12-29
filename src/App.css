@@ -619,3 +619,26 @@ body {
     transform: none;
   }
 }
+
+/* ==============================
+   NAVBAR POPUP BUTTONS
+============================== */
+
+button.ib-nav-item {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.ib-nav-cta {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.ib-nav-item:focus-visible,
+button.ib-nav-cta:focus-visible {
+  outline: 2px solid #f5dda5;
+  outline-offset: 4px;
+}

@@ -9,21 +9,27 @@ import {
 import AOS from "aos";
 import "aos/dist/aos.css";
 
+// Components
 import Process from "./components/Process";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Services from "./components/Services";
 import Gallery from "./components/Gallery";
-import Contact from "./pages/Contact";
 import Footer from "./components/Footer";
+import EventModal from "./components/EventModal";
 
+// Pages
 import CaseStudy from "./pages/CaseStudy";
 
+// Styles
 import "./index.css";
 import "./App.css";
 
-// Homepage component
+// ==============================
+// HOMEPAGE COMPONENT
+// ==============================
+
 function HomePage() {
   return (
     <>
@@ -32,12 +38,14 @@ function HomePage() {
       <Services />
       <Gallery />
       <Process />
-      <Contact />
     </>
   );
 }
 
-// Handle scrolling on page navigation
+// ==============================
+// HANDLE PAGE SCROLLING
+// ==============================
+
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
 
@@ -64,9 +72,14 @@ function ScrollToTop() {
   return null;
 }
 
+// ==============================
+// MAIN APP COMPONENT
+// ==============================
+
 function App() {
   const location = useLocation();
 
+  // Initialize AOS animations
   useEffect(() => {
     AOS.init({
       duration: 800,
@@ -80,6 +93,7 @@ function App() {
     });
   }, []);
 
+  // Refresh animations on route change
   useEffect(() => {
     AOS.refreshHard();
   }, [location.pathname]);
@@ -88,10 +102,12 @@ function App() {
     <>
       <ScrollToTop />
 
+      {/* Global Navbar */}
       <Navbar />
 
       <main>
         <Routes>
+
           {/* Homepage */}
           <Route
             path="/"
@@ -126,10 +142,15 @@ function App() {
               </div>
             }
           />
+
         </Routes>
       </main>
 
+      {/* Global Footer */}
       <Footer />
+
+      {/* Global Event Enquiry Popup */}
+      <EventModal />
     </>
   );
 }

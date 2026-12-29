@@ -10,16 +10,52 @@ const images = import.meta.glob(
 
 const basePath = "../assets/banners/events/";
 
-// Automatically load images from event folders
+// Shuffle images using Fisher-Yates algorithm
+const shuffleImages = (items) => {
+  const shuffled = [...items];
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [shuffled[i], shuffled[j]] = [
+      shuffled[j],
+      shuffled[i],
+    ];
+  }
+
+  return shuffled;
+};
+
+// Automatically load event images
 const getEventImages = (folder) => {
-  return Object.entries(images)
+  const eventImages = Object.entries(images)
     .filter(([path]) =>
       path.startsWith(`${basePath}${folder}/`)
     )
     .sort(([a], [b]) =>
       a.localeCompare(b, undefined, { numeric: true })
-    )
-    .map(([, url]) => url);
+    );
+
+  // Find the dedicated cover photo
+  const coverImage = eventImages.find(([path]) =>
+    /\/cover\.(jpg|jpeg|png|webp)$/i.test(path)
+  );
+
+  // Separate cover from remaining photos
+  const remainingImages = eventImages.filter(
+    ([path]) => path !== coverImage?.[0]
+  );
+
+  // Randomly shuffle remaining photos
+  const shuffledImages = shuffleImages(remainingImages);
+
+  // Keep cover photo at first position
+  const orderedImages = coverImage
+    ? [coverImage, ...shuffledImages]
+    : shuffledImages;
+
+  // Return image URLs
+  return orderedImages.map(([, url]) => url);
 };
 
 // All registered events
@@ -41,18 +77,18 @@ const eventList = [
     category: "Government Events & Summits",
     folder: "government-events/ai-viksit",
   },
-  {
-    id: 3,
-    title: "ET Government 5th Edition Conclave",
-    category: "Government Events & Summits",
-    folder: "government-events/et-govt-5th-edition-conclave",
-  },
-  {
-    id: 4,
-    title: "GovAI Leadership Forum",
-    category: "Government Events & Summits",
-    folder: "government-events/govai-leadership-forum",
-  },
+  // {
+  //   id: 3,
+  //   title: "ET Government 5th Edition Conclave",
+  //   category: "Government Events & Summits",
+  //   folder: "government-events/et-govt-5th-edition-conclave",
+  // },
+  // {
+  //   id: 4,
+  //   title: "GovAI Leadership Forum",
+  //   category: "Government Events & Summits",
+  //   folder: "government-events/govai-leadership-forum",
+  // },
   {
     id: 5,
     title: "ESDS GovernanceX",
@@ -100,12 +136,12 @@ const eventList = [
     category: "Corporate Conferences",
     folder: "corporate-conferences/fupc-agm-expo",
   },
-  {
-    id: 12,
-    title: "Alembic Conference Meet",
-    category: "Corporate Conferences",
-    folder: "corporate-conferences/alembic-conference-meet",
-  },
+  // {
+  //   id: 12,
+  //   title: "Alembic Conference Meet",
+  //   category: "Corporate Conferences",
+  //   folder: "corporate-conferences/alembic-conference-meet",
+  // },
 
   // =====================================
   // 3. AUTO & PRODUCT LAUNCHES
@@ -158,12 +194,12 @@ const eventList = [
     category: "Sports & Live Events",
     folder: "sports-live-events/up-t20",
   },
-  {
-    id: 20,
-    title: "SBI Green Marathon",
-    category: "Sports & Live Events",
-    folder: "sports-live-events/sbi-green-marathon",
-  },
+  // {
+  //   id: 20,
+  //   title: "SBI Green Marathon",
+  //   category: "Sports & Live Events",
+  //   folder: "sports-live-events/sbi-green-marathon",
+  // },
 
   // =====================================
   // 5. EXHIBITIONS & BRAND ACTIVATIONS
@@ -175,12 +211,12 @@ const eventList = [
     category: "Exhibitions & Brand Activations",
     folder: "exhibitions-brand-activations/up-tex-2026",
   },
-  {
-    id: 22,
-    title: "CISO Secufest",
-    category: "Exhibitions & Brand Activations",
-    folder: "exhibitions-brand-activations/ciso-secufest",
-  },
+  // {
+  //   id: 22,
+  //   title: "CISO Secufest",
+  //   category: "Exhibitions & Brand Activations",
+  //   folder: "exhibitions-brand-activations/ciso-secufest",
+  // },
   {
     id: 23,
     title: "Foodees Stall",

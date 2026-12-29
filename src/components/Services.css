@@ -1,4 +1,3 @@
-
 /* ===================================
    INSPIREBLISS SERVICES SECTION
 =================================== */
@@ -32,11 +31,13 @@
   left: -250px;
   width: 600px;
   height: 600px;
+
   background: radial-gradient(
     circle,
     rgba(212, 175, 55, 0.06),
     transparent 70%
   );
+
   pointer-events: none;
 }
 
@@ -110,6 +111,7 @@
   align-items: flex-start;
   min-width: 0;
   padding: 28px;
+
   border: 1px solid rgba(212, 175, 55, 0.13);
   border-radius: 16px;
 
@@ -153,9 +155,7 @@
 
 .ib-service-card:hover {
   border-color: rgba(212, 175, 55, 0.45);
-
-  box-shadow:
-    0 12px 35px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
 }
 
 /* ANIMATED GOLDEN BOTTOM BORDER */
@@ -178,6 +178,7 @@
 
   transform: scaleX(0);
   transition: transform 0.4s ease;
+  pointer-events: none;
 }
 
 .ib-service-card:hover::after {
@@ -211,6 +212,7 @@
   position: relative;
   width: 56px;
   height: 56px;
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -249,147 +251,10 @@
 
 .ib-service-card p {
   position: relative;
-  margin: 0 0 24px;
-  color: #a5a8b2;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-/* ===================================
-   SERVICE LINK
-=================================== */
-
-.ib-service-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: auto;
-  color: #d4af37;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 500;
-  transition: color 0.3s ease;
-}
-
-.ib-service-link svg {
-  font-size: 17px;
-  transition: transform 0.3s ease;
-}
-
-.ib-service-link:hover {
-  color: #f5dda5;
-}
-
-.ib-service-link:hover svg {
-  transform: translate(3px, -3px);
-}
-
-/* ===================================
-   BOTTOM CTA BANNER
-=================================== */
-
-.ib-services-cta {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
-  margin-top: 45px;
-  padding: 35px 40px;
-
-  background: linear-gradient(
-    110deg,
-    #1c1a15,
-    #14171e,
-    #10131a
-  );
-
-  border: 1px solid rgba(212, 175, 55, 0.25);
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.ib-services-cta::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 3px;
-  height: 100%;
-
-  background: linear-gradient(
-    to bottom,
-    #b88a38,
-    #f5dda5,
-    #d4af37
-  );
-}
-
-.ib-services-cta-content span {
-  color: #d4af37;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1.8px;
-}
-
-.ib-services-cta-content h3 {
-  margin: 12px 0 8px;
-  color: #f8f5ec;
-  font-size: clamp(24px, 2.5vw, 32px);
-  font-weight: 600;
-}
-
-.ib-services-cta-content p {
   margin: 0;
   color: #a5a8b2;
   font-size: 14px;
-  line-height: 1.7;
-}
-
-/* ===================================
-   CTA BUTTON
-=================================== */
-
-.ib-services-cta-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  gap: 12px;
-  padding: 15px 25px;
-
-  background: linear-gradient(
-    135deg,
-    #b88a38,
-    #f5dda5,
-    #d4af37
-  );
-
-  border-radius: 8px;
-  color: #080b12;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.ib-services-cta-button svg {
-  font-size: 19px;
-  transition: transform 0.3s ease;
-}
-
-.ib-services-cta-button:hover {
-  color: #080b12;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25);
-}
-
-.ib-services-cta-button:hover svg {
-  transform: translate(3px, -3px);
+  line-height: 1.8;
 }
 
 /* ===================================
@@ -444,13 +309,6 @@
   .ib-services-heading {
     margin-bottom: 35px;
   }
-
-  .ib-services-cta {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 28px;
-    gap: 22px;
-  }
 }
 
 /* ===================================
@@ -489,38 +347,14 @@
     margin-top: 20px;
   }
 
-  .ib-service-card p {
-    margin-bottom: 20px;
-  }
-
   .ib-service-number {
     font-size: 36px;
-  }
-
-  .ib-services-cta {
-    margin-top: 30px;
-    padding: 24px;
-  }
-
-  .ib-services-cta-content span {
-    font-size: 9px;
-    letter-spacing: 1px;
-  }
-
-  .ib-services-cta-button {
-    width: 100%;
   }
 }
 
 /* ===================================
    ACCESSIBILITY
 =================================== */
-
-.ib-service-link:focus-visible,
-.ib-services-cta-button:focus-visible {
-  outline: 2px solid #f5dda5;
-  outline-offset: 4px;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .ib-services-section *,

@@ -328,3 +328,36 @@
     transition: none !important;
   }
 }
+
+
+/* ==============================
+   FOOTER EVENT MODAL LINK
+============================== */
+
+.ib-footer-column .ib-footer-modal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.ib-footer-modal-link svg {
+  color: #d4af37;
+  flex-shrink: 0;
+}
+
+.ib-footer-column .ib-footer-modal-link:hover {
+  color: #d4af37;
+}
+
+.ib-footer-modal-link:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 4px;
+}

@@ -396,3 +396,18 @@
     transform: none !important;
   }
 }
+
+/* EVENT ENQUIRY BUTTON RESET */
+
+.ib-process-button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.ib-process-button:focus-visible {
+  outline: 2px solid #f5dda5;
+  outline-offset: 4px;
+}

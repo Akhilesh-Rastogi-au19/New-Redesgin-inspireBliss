@@ -237,6 +237,7 @@ function Gallery() {
                       A11y,
                     ]}
                     slidesPerView={1}
+                    initialSlide={0}
                     loop={event.images.length > 1}
                     speed={700}
                     navigation={

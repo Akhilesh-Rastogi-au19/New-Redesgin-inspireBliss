@@ -1,4 +1,3 @@
-
 import {
   FiMessageCircle,
   FiPenTool,
@@ -6,6 +5,8 @@ import {
   FiCheckCircle,
   FiArrowUpRight,
 } from "react-icons/fi";
+
+import { useEventModal } from "../context/EventModalContext";
 
 import "./Process.css";
 
@@ -41,6 +42,8 @@ const steps = [
 ];
 
 function Process() {
+  const { openModal } = useEventModal();
+
   return (
     <section id="process" className="ib-process-section">
 
@@ -80,8 +83,10 @@ function Process() {
                 data-aos="fade-up"
                 data-aos-delay={index * 100}
               >
-
-                <div className="ib-process-circle">
+                <div
+                  className="ib-process-circle"
+                  aria-hidden="true"
+                >
                   <Icon />
                 </div>
 
@@ -92,26 +97,27 @@ function Process() {
                 <h3>{step.title}</h3>
 
                 <p>{step.description}</p>
-
               </article>
             );
           })}
 
         </div>
 
-        {/* Bottom Button */}
+        {/* Event Enquiry Button */}
 
         <div
           className="ib-process-action"
           data-aos="fade-up"
         >
-          <a
-            href="#contact"
+          <button
+            type="button"
             className="ib-process-button"
+            onClick={openModal}
+            aria-haspopup="dialog"
           >
             Let's Plan Your Event
             <FiArrowUpRight />
-          </a>
+          </button>
         </div>
 
       </div>

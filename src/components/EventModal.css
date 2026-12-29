@@ -1,0 +1,522 @@
+/* ==============================
+   EVENT MODAL
+============================== */
+
+.ib-event-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(540px, 92vw);
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: #10131b;
+  color: #f8f5ec;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 22px;
+  font-family: "Outfit", sans-serif;
+  box-shadow: 0 25px 100px rgba(0, 0, 0, 0.6);
+}
+
+.ib-event-modal[open] {
+  animation: ibModalEnter 0.35s ease;
+}
+
+.ib-event-modal::backdrop {
+  background: rgba(5, 7, 12, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+.ib-event-modal-content {
+  position: relative;
+  padding: 35px;
+}
+
+.ib-event-modal-content * {
+  box-sizing: border-box;
+}
+
+/* ==============================
+   CLOSE BUTTON
+============================== */
+
+.ib-modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+
+  width: 35px;
+  height: 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+
+  color: #f8f5ec;
+  font-size: 20px;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.ib-modal-close:hover {
+  background: #d4af37;
+  color: #080b12;
+  transform: rotate(90deg);
+}
+
+/* ==============================
+   MODAL HEADING
+============================== */
+
+.ib-modal-heading {
+  margin-bottom: 25px;
+}
+
+.ib-modal-heading > span {
+  color: #d4af37;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.ib-modal-heading h2 {
+  margin: 12px 0;
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.ib-modal-heading h2 em {
+  color: #d4af37;
+  font-style: normal;
+}
+
+.ib-modal-heading p {
+  margin: 0;
+  color: #a5a8b2;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ==============================
+   FORM LAYOUT
+============================== */
+
+.ib-event-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ib-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.ib-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ib-form-group label {
+  color: #f8f5ec;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ==============================
+   INPUT AND SELECT
+============================== */
+
+.ib-form-group input,
+.ib-form-group select {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px;
+
+  background: #090c13;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+
+  color: #f8f5ec;
+  font-family: inherit;
+  font-size: 14px;
+
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.ib-form-group input::placeholder {
+  color: #777c88;
+}
+
+.ib-form-group input:focus,
+.ib-form-group select:focus {
+  border-color: #d4af37;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+.ib-form-group select {
+  cursor: pointer;
+  color-scheme: dark;
+}
+
+.ib-form-group select option {
+  background: #10131b;
+  color: #f8f5ec;
+}
+
+/* ==============================
+   FORM VALIDATION
+============================== */
+
+.ib-form-error {
+  color: #ff7777;
+  font-size: 12px;
+}
+
+.ib-form-status {
+  margin: 0;
+  color: #f5dda5;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ==============================
+   SUBMIT BUTTON
+============================== */
+
+.ib-modal-submit {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #b88a38,
+    #f5dda5,
+    #d4af37
+  );
+
+  border: none;
+  border-radius: 10px;
+
+  color: #080b12;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ib-modal-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+}
+
+.ib-modal-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ib-modal-submit svg {
+  font-size: 19px;
+}
+
+.ib-modal-privacy {
+  margin: 0;
+  color: #a5a8b2;
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ==============================
+   POPUP ANIMATION
+============================== */
+
+@keyframes ibModalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+============================== */
+
+@media (max-width: 480px) {
+  .ib-event-modal {
+    width: 94vw;
+    border-radius: 16px;
+  }
+
+  .ib-event-modal-content {
+    padding: 25px 20px;
+  }
+
+  .ib-form-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .ib-event-form {
+    gap: 15px;
+  }
+
+  .ib-modal-heading h2 {
+    font-size: 30px;
+  }
+
+  .ib-form-group input,
+  .ib-form-group select {
+    font-size: 16px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+.ib-modal-close:focus-visible,
+.ib-modal-submit:focus-visible {
+  outline: 2px solid #f5dda5;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ib-event-modal[open] {
+    animation: none;
+  }
+
+  .ib-event-modal * {
+    transition: none;
+  }
+}
+
+/* ==============================
+   SUBMISSION LOADING STATE
+============================== */
+
+.ib-modal-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.ib-modal-close:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ib-submit-spinner {
+  font-size: 20px;
+  animation: ibSpinner 1s linear infinite;
+}
+
+@keyframes ibSpinner {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==============================
+   SUCCESS SCREEN
+============================== */
+
+.ib-form-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  padding: 30px 10px;
+}
+
+.ib-success-icon {
+  width: 85px;
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #22c55e;
+  font-size: 45px;
+}
+
+.ib-form-success h3 {
+  color: #d4af37;
+  font-size: 32px;
+  margin: 0;
+}
+
+.ib-form-success p {
+  color: #c5c5c5;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 360px;
+  margin: 0;
+}
+
+.ib-form-success .ib-modal-submit {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* ==============================
+   ERROR MESSAGE
+============================== */
+
+.ib-status-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  color: #f87171;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ib-status-error svg {
+  flex-shrink: 0;
+  font-size: 18px;
+  margin-top: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ib-submit-spinner {
+    animation: none;
+  }
+}
+
+/* Hide scrollbar without disabling scrolling */
+
+.ib-event-modal,
+.ib-event-modal-content {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ib-event-modal::-webkit-scrollbar,
+.ib-event-modal-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===================================
+   COMPACT EVENT MODAL
+=================================== */
+
+.ib-event-modal {
+  width: min(680px, 94vw);
+  max-height: 94dvh;
+}
+
+.ib-event-modal-content {
+  padding: 28px 32px;
+}
+
+/* Heading spacing */
+
+.ib-modal-heading {
+  margin-bottom: 20px;
+}
+
+.ib-modal-heading h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  margin: 10px 0;
+}
+
+.ib-modal-heading p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+/* Form spacing */
+
+.ib-event-form {
+  gap: 14px;
+}
+
+.ib-form-row {
+  gap: 14px;
+}
+
+.ib-form-group {
+  gap: 6px;
+}
+
+.ib-form-group label {
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+/* Input height */
+
+.ib-form-group input,
+.ib-form-group select {
+  height: 44px;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+/* Submit button */
+
+.ib-modal-submit {
+  min-height: 46px;
+  padding: 12px 20px;
+  margin-top: 4px;
+}
+
+/* Privacy text */
+
+.ib-modal-privacy {
+  margin-top: 10px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 580px) {
+  .ib-event-modal-content {
+    padding: 24px 20px;
+  }
+
+  .ib-event-form {
+    gap: 12px;
+  }
+
+  .ib-modal-heading h2 {
+    font-size: 28px;
+  }
+}

@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -11,33 +10,42 @@ import {
 
 import { FiArrowRight } from "react-icons/fi";
 
+// Event Modal Context
+import { useEventModal } from "../context/EventModalContext";
+
+// Swiper CSS
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/effect-fade";
 
-import banner1 from "../assets/banners/banner1.jpg";
-import banner2 from "../assets/banners/banner2.JPG";
-import banner3 from "../assets/banners/banner3.JPG";
+// Banner Images
+import banner1 from "../assets/banners/banner1.jpeg";
+import banner2 from "../assets/banners/banner2.JPEG";
+import banner3 from "../assets/banners/banner3.JPEG";
+import banner4 from "../assets/banners/banner4.JPG";
+import banner5 from "../assets/banners/banner5.JPEG";
+import banner6 from "../assets/banners/banner6.JPEG";
+import banner7 from "../assets/banners/banner7.JPEG";
+import banner8 from "../assets/banners/banner8.JPEG";
+import banner9 from "../assets/banners/banner9.JPEG";
 
-
-
+// Custom CSS
 import "./Hero.css";
 
+// Banner Images Array
 const banners = [
-  {
-    image: banner1,
-    title: "Corporate Events",
-  },
-  {
-    image: banner2,
-    title: "Brand Experiences",
-  },
-  {
-    image: banner3,
-    title: "Sports & Live Events",
-  },
+  banner1,
+  banner2,
+  banner3,
+  banner4,
+  banner5,
+  banner6,
+  banner7,
+  banner8,
+  banner9,
 ];
 
+// Animated Background Particles
 const particles = Array.from({ length: 30 }, (_, i) => ({
   id: i,
   left: `${(i * 37 + 11) % 100}%`,
@@ -49,12 +57,18 @@ const particles = Array.from({ length: 30 }, (_, i) => ({
 }));
 
 function Hero() {
+
+  // Global Event Modal
+  const { openModal } = useEventModal();
+
+  // Slider Progress State
   const [progress, setProgress] = useState(0);
 
   const [reducedMotion, setReducedMotion] = useState(
-    () => window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches
+    () =>
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
   );
 
   useEffect(() => {
@@ -78,8 +92,10 @@ function Hero() {
 
       {/* Animated Background */}
 
-      <div className="ib-hero-particles" aria-hidden="true">
-
+      <div
+        className="ib-hero-particles"
+        aria-hidden="true"
+      >
         {particles.map((particle) => (
           <span
             key={particle.id}
@@ -96,7 +112,6 @@ function Hero() {
             }}
           />
         ))}
-
       </div>
 
       <div className="ib-split-container">
@@ -125,15 +140,23 @@ function Hero() {
             to every occasion.
           </p>
 
+          {/* HERO BUTTONS */}
+
           <div className="ib-split-buttons">
 
-            <a
-              href="#contact"
+            {/* Open Event Enquiry Popup */}
+
+            <button
+              type="button"
+              onClick={openModal}
               className="ib-split-primary"
+              aria-haspopup="dialog"
             >
               Plan Your Event
               <FiArrowRight />
-            </a>
+            </button>
+
+            {/* Explore Services */}
 
             <a
               href="#services"
@@ -175,29 +198,22 @@ function Hero() {
                     pauseOnMouseEnter: true,
                   }
             }
-            onAutoplayTimeLeft={(swiper, time, remaining) => {
+            onAutoplayTimeLeft={(_, __, remaining) => {
               setProgress(1 - remaining);
             }}
             className="ib-visual-swiper"
           >
 
             {banners.map((banner, index) => (
-              <SwiperSlide key={index}>
+              <SwiperSlide key={banner}>
 
                 <div className="ib-visual-slide">
 
                   <img
-                    src={banner.image}
-                    alt={banner.title}
+                    src={banner}
+                    alt={`InspireBliss Event ${index + 1}`}
                     loading={index === 0 ? "eager" : "lazy"}
                   />
-
-                  <div className="ib-visual-overlay"></div>
-
-                  <div className="ib-visual-caption">
-                    <span></span>
-                    {banner.title}
-                  </div>
 
                 </div>
 
@@ -214,7 +230,9 @@ function Hero() {
           >
             <div
               style={{
-                transform: `scaleX(${reducedMotion ? 0 : progress})`,
+                transform: `scaleX(${
+                  reducedMotion ? 0 : progress
+                })`,
               }}
             />
           </div>

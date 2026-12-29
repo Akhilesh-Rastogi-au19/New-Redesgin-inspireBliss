@@ -2,13 +2,13 @@
 const contact = {
   companyName: "InspireBliss Events",
 
-  phone: "7505150000",
+  phone: "+918960961454",
 
-  whatsapp: "",
+  whatsapp: "8960961454",
 
-  email: "",
+  email: "Rajat1@inspireblissevents.com",
 
-  address: "",
+  address: "Plot no. 1, Vigyan Khand, Gomti Nagar, Lucknow, Thasemau, Uttar Pradesh 226010",
 
   businessHours: "",
 

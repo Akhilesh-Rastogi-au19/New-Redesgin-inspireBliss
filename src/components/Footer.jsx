@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 
+// Event Modal Context
+import { useEventModal } from "../context/EventModalContext";
+
 import {
   FiInstagram,
   FiFacebook,
@@ -15,25 +18,30 @@ import { FaWhatsapp } from "react-icons/fa";
 import contact from "../data/contact";
 import "./Footer.css";
 
+// Quick Navigation Links
 const quickLinks = [
   { title: "Home", link: "/#home" },
   { title: "About Us", link: "/#about" },
   { title: "Our Services", link: "/#services" },
   { title: "Our Portfolio", link: "/#gallery" },
   { title: "Our Process", link: "/#process" },
-  { title: "Contact Us", link: "/#contact" },
 ];
 
+// Event Categories
 const services = [
   "Government Events & Summits",
   "Corporate Conferences",
-  "Product & Brand Launches",
-  "Sports & Live Events",
+  "Auto & Product Launches",
+  "Dealer Meets",
   "Exhibitions & Brand Activations",
-  "Corporate Celebrations",
+  "Sports & Live Events",
 ];
 
 function Footer() {
+
+  // Global Event Modal
+  const { openModal } = useEventModal();
+
   const year = new Date().getFullYear();
 
   const whatsappNumber = (contact.whatsapp || "").replace(/\D/g, "");
@@ -88,25 +96,8 @@ function Footer() {
                 </a>
               )}
 
-              {contact.email && (
-                <a
-                  href={`mailto:${contact.email}`}
-                  aria-label="Email"
-                >
-                  <FiMail />
-                </a>
-              )}
 
-              {whatsappLink && (
-                <a
-                  href={whatsappLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="WhatsApp"
-                >
-                  <FaWhatsapp />
-                </a>
-              )}
+      
 
             </div>
 
@@ -119,6 +110,7 @@ function Footer() {
             <h3>Quick Links</h3>
 
             <ul>
+
               {quickLinks.map((item) => (
                 <li key={item.title}>
                   <Link to={item.link}>
@@ -127,6 +119,21 @@ function Footer() {
                   </Link>
                 </li>
               ))}
+
+              {/* CONTACT POPUP BUTTON */}
+
+              <li>
+                <button
+                  type="button"
+                  className="ib-footer-modal-link"
+                  onClick={openModal}
+                  aria-haspopup="dialog"
+                >
+                  <FiChevronRight />
+                  Contact Us
+                </button>
+              </li>
+
             </ul>
 
           </div>
