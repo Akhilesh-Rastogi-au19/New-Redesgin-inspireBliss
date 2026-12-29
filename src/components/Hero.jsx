@@ -20,14 +20,14 @@ import "swiper/css/effect-fade";
 
 // Banner Images
 import banner1 from "../assets/banners/banner1.jpeg";
-import banner2 from "../assets/banners/banner2.PNG";
+import banner2 from "../assets/banners/banner2.png";
 import banner3 from "../assets/banners/banner3.JPEG";
-import banner4 from "../assets/banners/banner4.PNG";
-import banner5 from "../assets/banners/banner5.PNG";
+import banner4 from "../assets/banners/banner4.png";
+import banner5 from "../assets/banners/banner5.png";
 import banner6 from "../assets/banners/banner6.JPEG";
-import banner7 from "../assets/banners/banner7.PNG";
-import banner8 from "../assets/banners/banner8.PNG";
-import banner9 from "../assets/banners/banner9.PNG";
+import banner7 from "../assets/banners/banner7.png";
+import banner8 from "../assets/banners/banner8.png";
+import banner9 from "../assets/banners/banner9.png";
 
 // Custom CSS
 import "./Hero.css";
