@@ -990,3 +990,18 @@ button.ib-split-primary:focus-visible {
   outline: 2px solid #f5dda5;
   outline-offset: 4px;
 }
+
+.ib-hero-slide {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #111111;
+}
+
+.ib-hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}

@@ -20,14 +20,14 @@ import "swiper/css/effect-fade";
 
 // Banner Images
 import banner1 from "../assets/banners/banner1.jpeg";
-import banner2 from "../assets/banners/banner2.JPEG";
+import banner2 from "../assets/banners/banner2.PNG";
 import banner3 from "../assets/banners/banner3.JPEG";
-import banner4 from "../assets/banners/banner4.jpg";
-import banner5 from "../assets/banners/banner5.JPEG";
+import banner4 from "../assets/banners/banner4.PNG";
+import banner5 from "../assets/banners/banner5.PNG";
 import banner6 from "../assets/banners/banner6.JPEG";
-import banner7 from "../assets/banners/banner7.jpeg";
-import banner8 from "../assets/banners/banner8.JPEG";
-import banner9 from "../assets/banners/banner9.JPEG";
+import banner7 from "../assets/banners/banner7.PNG";
+import banner8 from "../assets/banners/banner8.PNG";
+import banner9 from "../assets/banners/banner9.PNG";
 
 // Custom CSS
 import "./Hero.css";
@@ -193,7 +193,7 @@ function Hero() {
               reducedMotion
                 ? false
                 : {
-                    delay: 4500,
+                    delay: 1000,
                     disableOnInteraction: false,
                     pauseOnMouseEnter: true,
                   }
