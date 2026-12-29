@@ -22,10 +22,10 @@ import "swiper/css/effect-fade";
 import banner1 from "../assets/banners/banner1.jpeg";
 import banner2 from "../assets/banners/banner2.JPEG";
 import banner3 from "../assets/banners/banner3.JPEG";
-import banner4 from "../assets/banners/banner4.JPG";
+import banner4 from "../assets/banners/banner4.jpg";
 import banner5 from "../assets/banners/banner5.JPEG";
 import banner6 from "../assets/banners/banner6.JPEG";
-import banner7 from "../assets/banners/banner7.JPEG";
+import banner7 from "../assets/banners/banner7.jpeg";
 import banner8 from "../assets/banners/banner8.JPEG";
 import banner9 from "../assets/banners/banner9.JPEG";
 
